@@ -1,0 +1,1654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>YEMA | Graphic Designer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f0f0;
+            min-height: 100vh;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        /* Dark Mode */
+        body.dark-mode {
+            background: #121212;
+            color: #e0e0e0;
+        }
+        body.dark-mode .top-bar,
+        body.dark-mode .card,
+        body.dark-mode .booking-form,
+        body.dark-mode .contact-container,
+        body.dark-mode .auth-box,
+        body.dark-mode .settings-panel,
+        body.dark-mode .testimonial-card,
+        body.dark-mode .about-content,
+        body.dark-mode .chatbot-container {
+            background: #1e1e1e;
+            color: #e0e0e0;
+            border-color: #8b0000;
+        }
+        body.dark-mode .nav-btn {
+            color: #e0e0e0;
+        }
+        body.dark-mode .nav-btn:hover,
+        body.dark-mode .nav-btn.active {
+            background: #8b0000;
+            color: white;
+        }
+        body.dark-mode .form-group input,
+        body.dark-mode .form-group select,
+        body.dark-mode .form-group textarea {
+            background: #2a2a2a;
+            color: white;
+            border-color: #555;
+        }
+        body.dark-mode .contact-item {
+            background: #2a2a2a;
+            color: white;
+        }
+        body.dark-mode .settings-panel select,
+        body.dark-mode .settings-panel input {
+            background: #2a2a2a;
+            color: white;
+            border-color: #555;
+        }
+        body.dark-mode .chatbot-messages {
+            background: #1e1e1e;
+        }
+        body.dark-mode .chatbot-input-area input {
+            background: #2a2a2a;
+            color: white;
+            border-color: #555;
+        }
+        body.dark-mode .message.bot-message {
+            background: #2a2a2a;
+            color: white;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        /* AUTH SCREEN */
+        .auth-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #3a3a3a, #2a2a2a);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .auth-box {
+            background: #e8e4dc;
+            padding: 2rem;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: background 0.3s;
+        }
+        .auth-box h2 {
+            color: #8b0000;
+            margin-bottom: 1.5rem;
+        }
+        .auth-box input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+        .auth-box button {
+            width: 100%;
+            padding: 12px;
+            background: #8b0000;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .toggle-auth {
+            margin-top: 1rem;
+            color: #8b0000;
+            cursor: pointer;
+        }
+        .error-msg { color: red; font-size: 0.8rem; }
+
+        /* MAIN APP */
+        .main-app {
+            display: none;
+            min-height: 100vh;
+            width: 100%;
+            flex-direction: column;
+        }
+
+        /* Top Bar - responsive for all devices */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 2rem;
+            background: #e8e4dc;
+            border-bottom: 2px solid #8b0000;
+            flex-wrap: wrap;
+            gap: 10px;
+            transition: background 0.3s;
+        }
+        .logo {
+            flex-shrink: 0;
+        }
+        .logo h1 {
+            font-size: 1.3rem;
+            letter-spacing: 2px;
+            color: #8b0000;
+            font-weight: 700;
+        }
+        .logo p {
+            font-size: 0.7rem;
+            color: #333;
+        }
+        body.dark-mode .logo p { color: #ccc; }
+
+        .nav-menu {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            flex: 1;
+        }
+        .nav-btn {
+            background: none;
+            border: none;
+            padding: 0.4rem 1rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: #1a1a1a;
+            border-radius: 30px;
+            transition: 0.2s;
+            white-space: nowrap;
+        }
+        .nav-btn:hover, .nav-btn.active {
+            background: #8b0000;
+            color: white;
+        }
+
+        /* Right Menu - aligned to right edge */
+        .right-menu {
+            display: flex;
+            gap: 0.8rem;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-left: auto;
+        }
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #8b0000;
+            padding: 0.3rem 0.8rem;
+            border-radius: 40px;
+            color: white;
+        }
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid white;
+        }
+        .user-name {
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        .lang-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+        .lang-dropbtn {
+            background: #8b0000;
+            color: white;
+            padding: 0.4rem 0.9rem;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.8rem;
+        }
+        .lang-content {
+            display: none;
+            position: absolute;
+            background-color: #e8e4dc;
+            min-width: 110px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1;
+            right: 0;
+            border-radius: 8px;
+        }
+        .lang-content button {
+            color: black;
+            padding: 6px 10px;
+            width: 100%;
+            border: none;
+            background: none;
+            text-align: left;
+            cursor: pointer;
+            border-radius: 8px;
+            font-size: 0.8rem;
+        }
+        .lang-content button:hover { background-color: #ddd; }
+        .lang-dropdown:hover .lang-content { display: block; }
+        body.dark-mode .lang-content { background: #3a3a3a; }
+        body.dark-mode .lang-content button { color: white; }
+
+        .settings-btn {
+            background: #8b0000;
+            color: white;
+            border: none;
+            padding: 0.4rem 0.9rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        /* Settings Overlay */
+        .settings-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .settings-panel {
+            background: #e8e4dc;
+            width: 90%;
+            max-width: 500px;
+            max-height: 85vh;
+            overflow-y: auto;
+            border-radius: 20px;
+            padding: 1.5rem;
+            transition: background 0.3s;
+        }
+        .settings-panel h3 {
+            color: #8b0000;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #8b0000;
+            padding-bottom: 0.5rem;
+        }
+        .settings-panel .setting-item {
+            margin-bottom: 1rem;
+        }
+        .settings-panel label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        .settings-panel select, .settings-panel input {
+            width: 100%;
+            padding: 8px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+        .avatar-preview {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 10px auto;
+            display: block;
+            border: 2px solid #8b0000;
+        }
+        .avatar-upload-buttons {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .avatar-upload-buttons button {
+            flex: 1;
+            padding: 6px;
+            background: #8b0000;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.75rem;
+        }
+        .close-settings {
+            background: #8b0000;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 1rem;
+            font-weight: 600;
+        }
+        .notification-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .toggle-switch {
+            width: 45px;
+            height: 22px;
+            background: #ccc;
+            border-radius: 25px;
+            cursor: pointer;
+            position: relative;
+            transition: 0.3s;
+        }
+        .toggle-switch.on {
+            background: #8b0000;
+        }
+        .toggle-switch::after {
+            content: '';
+            width: 18px;
+            height: 18px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+            top: 2px;
+            left: 3px;
+            transition: 0.3s;
+        }
+        .toggle-switch.on::after {
+            left: 24px;
+        }
+
+        /* Pages Container */
+        .pages-container {
+            flex: 1;
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+        .page {
+            display: none;
+            width: 100%;
+            animation: fadeIn 0.3s ease;
+        }
+        .page.active-page {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Cards */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1.2rem;
+            margin-top: 1rem;
+        }
+        .card {
+            background: #e8e4dc;
+            border-radius: 12px;
+            padding: 1rem;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: background 0.3s, transform 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-3px);
+        }
+        .card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        .card p {
+            font-size: 0.8rem;
+            margin-top: 0.6rem;
+        }
+
+        /* Gallery */
+        .gallery-subnav {
+            display: flex;
+            gap: 1rem;
+            margin: 1rem 0;
+            border-bottom: 1px solid #aaa;
+            flex-wrap: wrap;
+        }
+        .gallery-subbtn {
+            background: none;
+            border: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 0.4rem 0.8rem;
+        }
+        .gallery-subbtn.active-sub {
+            color: #8b0000;
+            border-bottom: 2px solid #8b0000;
+        }
+        .gallery-content { display: none; }
+        .gallery-content.active-gallery { display: block; }
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 0.8rem;
+        }
+        .image-grid img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .image-grid img:hover {
+            transform: scale(1.02);
+        }
+
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 1001;
+            justify-content: center;
+            align-items: center;
+        }
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 8px;
+        }
+        .lightbox .close-lightbox {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 35px;
+            cursor: pointer;
+        }
+
+        /* Booking Form */
+        .booking-form {
+            background: #e8e4dc;
+            padding: 1.5rem;
+            border-radius: 16px;
+            max-width: 800px;
+            margin: 0 auto;
+            transition: background 0.3s;
+        }
+        .form-group {
+            margin-bottom: 0.8rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 4px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-family: inherit;
+        }
+        .service-details {
+            display: none;
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #d4d0c8;
+            border-radius: 12px;
+        }
+        .service-details.active-service {
+            display: block;
+        }
+        body.dark-mode .service-details {
+            background: #2a2a2a;
+        }
+        .submit-btn {
+            background: #8b0000;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-top: 0.8rem;
+        }
+
+        /* Home Hero */
+        .home-hero {
+            min-height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background-image: url('https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?w=1600&h=900&fit=crop');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            border-radius: 16px;
+            padding: 3rem;
+        }
+        .home-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.55);
+            border-radius: 16px;
+        }
+        .home-hero .content {
+            position: relative;
+            z-index: 1;
+            color: white;
+            background: rgba(0,0,0,0.5);
+            padding: 1.5rem;
+            border-radius: 20px;
+        }
+        .home-hero h1 {
+            font-size: clamp(1.8rem, 5vw, 3rem);
+            color: #ff8888;
+            font-weight: 700;
+        }
+        .home-hero p {
+            font-size: clamp(0.9rem, 3vw, 1.2rem);
+        }
+
+        /* Contact */
+        .contact-container {
+            background: #e8e4dc;
+            padding: 1.5rem;
+            border-radius: 16px;
+            max-width: 500px;
+            margin: 0 auto;
+            text-align: center;
+            transition: background 0.3s;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 10px;
+            margin: 8px 0;
+            background: #d4d0c8;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            flex-wrap: wrap;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            margin-top: 1.5rem;
+        }
+        .testimonial-card {
+            background: #d4d0c8;
+            padding: 0.8rem;
+            border-radius: 12px;
+            margin-bottom: 0.8rem;
+            font-size: 0.85rem;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #8b0000;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 30px;
+            z-index: 1000;
+            display: none;
+            font-size: 0.85rem;
+            animation: fadeInOut 3s;
+        }
+        @keyframes fadeInOut {
+            0% { opacity: 0; transform: translateY(20px); }
+            10% { opacity: 1; transform: translateY(0); }
+            90% { opacity: 1; }
+            100% { opacity: 0; transform: translateY(20px); }
+        }
+
+        /* Back to Top */
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: #8b0000;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 30px;
+            cursor: pointer;
+            display: none;
+            z-index: 100;
+            font-size: 0.8rem;
+        }
+
+        /* Loader */
+        .loader {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            border: 4px solid #ccc;
+            border-top-color: #8b0000;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            z-index: 1001;
+            display: none;
+        }
+        @keyframes spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+        /* AI Chatbot Page */
+        .chatbot-page {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .chatbot-container {
+            background: #e8e4dc;
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 65vh;
+            min-height: 450px;
+            transition: background 0.3s;
+        }
+        .chatbot-header {
+            background: #8b0000;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-weight: 600;
+        }
+        .chatbot-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .message {
+            max-width: 80%;
+            padding: 10px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            word-wrap: break-word;
+        }
+        .user-message {
+            background: #8b0000;
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+        }
+        .bot-message {
+            background: #d4d0c8;
+            color: #333;
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+        }
+        body.dark-mode .bot-message {
+            background: #2a2a2a;
+            color: white;
+        }
+        .chatbot-input-area {
+            display: flex;
+            padding: 12px;
+            border-top: 1px solid #ccc;
+            background: inherit;
+        }
+        .chatbot-input-area input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 30px;
+            outline: none;
+            font-size: 0.85rem;
+        }
+        .chatbot-input-area button {
+            background: #8b0000;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            padding: 10px 20px;
+            margin-left: 8px;
+            cursor: pointer;
+        }
+
+        /* Responsive for all screen sizes */
+        @media (max-width: 1024px) {
+            .top-bar {
+                padding: 0.8rem 1rem;
+            }
+            .nav-btn {
+                padding: 0.3rem 0.7rem;
+                font-size: 0.75rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .top-bar {
+                flex-direction: column;
+                text-align: center;
+            }
+            .nav-menu {
+                justify-content: center;
+                order: 2;
+            }
+            .right-menu {
+                margin-left: 0;
+                justify-content: center;
+                order: 3;
+            }
+            .logo {
+                order: 1;
+            }
+            .pages-container {
+                padding: 1rem;
+            }
+            .settings-panel {
+                width: 95%;
+                max-height: 85vh;
+            }
+            .chatbot-container {
+                height: 55vh;
+                min-height: 400px;
+            }
+            .message {
+                max-width: 90%;
+            }
+            .image-grid {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            }
+            .card-grid {
+                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-btn {
+                padding: 0.25rem 0.6rem;
+                font-size: 0.7rem;
+            }
+            .lang-dropbtn, .settings-btn {
+                padding: 0.3rem 0.7rem;
+                font-size: 0.7rem;
+            }
+            .user-name {
+                font-size: 0.7rem;
+            }
+            .user-avatar {
+                width: 28px;
+                height: 28px;
+            }
+            .home-hero {
+                padding: 1.5rem;
+                min-height: 50vh;
+            }
+            .image-grid {
+                grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            }
+            .image-grid img {
+                height: 90px;
+            }
+        }
+
+        /* For very large screens (Desktop) */
+        @media (min-width: 1400px) {
+            .pages-container {
+                max-width: 1400px;
+                margin: 0 auto;
+            }
+            .card-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- AUTH SCREEN -->
+    <div id="authScreen" class="auth-screen">
+        <div id="loginBox" class="auth-box">
+            <h2>Login to YEMA</h2>
+            <input type="email" id="loginEmail" placeholder="Email">
+            <input type="password" id="loginPassword" placeholder="Password">
+            <button id="doLoginBtn">Login</button>
+            <div id="loginErrorMsg" class="error-msg"></div>
+            <div class="toggle-auth" id="showSignupBtn">Create New Account</div>
+        </div>
+        <div id="signupBox" class="auth-box" style="display:none;">
+            <h2>Create Account</h2>
+            <input type="text" id="signupName" placeholder="Full Name">
+            <input type="email" id="signupEmail" placeholder="Email">
+            <input type="password" id="signupPassword" placeholder="Password (8+ chars, Aa, 1)">
+            <input type="text" id="verifyCode" placeholder="Verification Code" style="display:none">
+            <button id="doSignupBtn">Sign Up</button>
+            <div id="signupErrorMsg" class="error-msg"></div>
+            <div class="toggle-auth" id="showLoginBtn">Back to Login</div>
+        </div>
+    </div>
+
+    <!-- MAIN APP -->
+    <div id="mainApp" class="main-app">
+        <div class="top-bar">
+            <div class="logo">
+                <h1>YEMA</h1>
+                <p>GRAPHIC DESIGNER</p>
+            </div>
+            <div class="nav-menu">
+                <button class="nav-btn" data-page="home">Home</button>
+                <button class="nav-btn" data-page="about">About</button>
+                <button class="nav-btn" data-page="gallery">Gallery</button>
+                <button class="nav-btn" data-page="certificates">Certificates</button>
+                <button class="nav-btn" data-page="contact">Contact</button>
+                <button class="nav-btn" data-page="booking">Booking</button>
+                <button class="nav-btn" data-page="chatbot">🤖 AI Assistant</button>
+            </div>
+            <div class="right-menu">
+                <div id="userInfo" class="user-info" style="display:none">
+                    <img id="userAvatar" class="user-avatar" src="https://via.placeholder.com/32?text=U">
+                    <span id="userName" class="user-name"></span>
+                </div>
+                <div class="lang-dropdown">
+                    <button class="lang-dropbtn">▼ Lang</button>
+                    <div class="lang-content">
+                        <button data-lang="am">አማርኛ</button>
+                        <button data-lang="en">English</button>
+                        <button data-lang="fr">Français</button>
+                        <button data-lang="ar">العربية</button>
+                    </div>
+                </div>
+                <button class="settings-btn" id="settingsToggleBtn">⚙️</button>
+            </div>
+        </div>
+
+        <!-- Settings Overlay -->
+        <div id="settingsOverlay" class="settings-overlay">
+            <div id="settingsPanel" class="settings-panel">
+                <h3>⚙️ Settings</h3>
+                <div class="setting-item">
+                    <label>🌐 Language</label>
+                    <select id="settingsLang">
+                        <option value="am">አማርኛ</option>
+                        <option value="en">English</option>
+                        <option value="fr">Français</option>
+                        <option value="ar">العربية</option>
+                    </select>
+                </div>
+                <div class="setting-item">
+                    <label>🌓 Theme</label>
+                    <select id="settingsTheme">
+                        <option value="light">Light Mode</option>
+                        <option value="dark">Dark Mode</option>
+                    </select>
+                </div>
+                <div class="setting-item">
+                    <label>🖼️ Profile Picture</label>
+                    <img id="avatarPreview" class="avatar-preview" src="https://via.placeholder.com/60?text=User">
+                    <div class="avatar-upload-buttons">
+                        <button id="uploadFromCamera">📷 Camera</button>
+                        <button id="uploadFromGallery">🖼️ Gallery</button>
+                    </div>
+                    <input type="file" id="avatarFileInput" accept="image/*" style="display:none">
+                </div>
+                <div class="setting-item">
+                    <label>🔔 Notifications</label>
+                    <div class="notification-toggle">
+                        <span>Enable notifications</span>
+                        <div id="notifyToggle" class="toggle-switch on"></div>
+                    </div>
+                </div>
+                <div class="setting-item">
+                    <label>📱 Default View</label>
+                    <select id="defaultView">
+                        <option value="home">Home Page</option>
+                        <option value="about">About Page</option>
+                        <option value="gallery">Gallery</option>
+                        <option value="booking">Booking</option>
+                        <option value="chatbot">AI Assistant</option>
+                    </select>
+                </div>
+                <div class="setting-item">
+                    <label>🔤 Font Size</label>
+                    <select id="fontSize">
+                        <option value="small">Small</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="large">Large</option>
+                    </select>
+                </div>
+                <button class="close-settings" id="closeSettingsBtn">Close Settings</button>
+            </div>
+        </div>
+
+        <div class="pages-container">
+            <!-- HOME PAGE -->
+            <div id="home" class="page">
+                <div class="home-hero">
+                    <div class="content">
+                        <h1>YEMA</h1>
+                        <p id="homeText">Creative Graphic Designer | Bringing Ideas to Life</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABOUT PAGE -->
+            <div id="about" class="page">
+                <h2 style="color:#8b0000;" id="aboutTitle">About Me</h2>
+                <div id="aboutContent" class="about-content" style="background:#e8e4dc; padding:1.5rem; border-radius:16px; transition:background 0.3s;">
+                    <p id="aboutLine1">Yema is a passionate Graphic Designer dedicated to creating stunning visuals.</p>
+                    <p id="aboutLine2">Certified by Sayler University, Hub Sport Academy, Canva, and Amhara Digital.</p>
+                    <p id="aboutLine3">Based in Dessie, Ethiopia, helping businesses stand out with modern design solutions.</p>
+                    <p id="aboutLine4">From brand identity to beautiful graphics, turning ideas into reality with creativity and precision.</p>
+                </div>
+                <div class="testimonials">
+                    <h3 id="testimonialsTitle">What Clients Say</h3>
+                    <div class="testimonial-card">"Amazing work! Yema designed a beautiful logo for my business." - Ahmed</div>
+                    <div class="testimonial-card">"Professional and creative. Highly recommend!" - Sara</div>
+                </div>
+            </div>
+
+            <!-- GALLERY PAGE -->
+            <div id="gallery" class="page">
+                <h2 style="color:#8b0000;" id="galleryTitle">Gallery</h2>
+                <div class="gallery-subnav">
+                    <button class="gallery-subbtn active-sub" data-sub="graphics" id="graphicsTab">🎨 Graphics</button>
+                    <button class="gallery-subbtn" data-sub="websites" id="websitesTab">🌐 Websites</button>
+                </div>
+                <div id="graphics-gallery" class="gallery-content active-gallery"><div class="image-grid" id="graphicsGrid"></div></div>
+                <div id="websites-gallery" class="gallery-content"><div class="image-grid" id="websitesGrid"></div></div>
+            </div>
+
+            <!-- CERTIFICATES PAGE -->
+            <div id="certificates" class="page">
+                <h2 style="color:#8b0000;" id="certTitle">My Certificates</h2>
+                <div class="card-grid" id="certificates-list"></div>
+            </div>
+
+            <!-- CONTACT PAGE -->
+            <div id="contact" class="page">
+                <h2 style="color:#8b0000;" id="contactTitle">Contact Me</h2>
+                <div class="contact-container">
+                    <div class="contact-item"><span>📞</span> <span id="contactPhone">+251-XXX-XXX-XXX</span></div>
+                    <div class="contact-item"><span>📧</span> <span id="contactEmail">yema@example.com</span></div>
+                    <div class="contact-item"><span>💬</span> <span id="contactTelegram">@yema_designer</span></div>
+                    <div class="contact-item"><span>📱</span> <span id="contactWa">+251-XXX-XXX-XXX</span></div>
+                    <div class="contact-item"><span>📍</span> <span>Dessie, Ethiopia</span></div>
+                </div>
+            </div>
+
+            <!-- BOOKING PAGE -->
+            <div id="booking" class="page">
+                <h2 style="color:#8b0000;" id="bookingTitle">Request a Service</h2>
+                
+                <form action="https://api.web3forms.com/submit" method="POST" class="booking-form" id="yemaBookingForm">
+                    <!-- Web3Forms Access Key የተተካበት ቦታ -->
+                    <input type="hidden" name="access_key" value="130e50be-0e47-4ec1-b66e-ccb14a50d922">
+                    <input type="hidden" name="from_name" value="YEMA Portfolio Booking">
+
+                    <div class="form-group">
+                        <label id="bkNameLabel">Full Name *</label>
+                        <input type="text" id="bkName" name="Customer_Name" placeholder="Your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label id="bkPhoneLabel">Phone Number *</label>
+                        <input type="tel" id="bkPhone" name="Phone_Number" placeholder="+251XXXXXXXXX" required>
+                    </div>
+                    <div class="form-group">
+                        <label id="bkEmailLabel">Email *</label>
+                        <input type="email" id="bkEmail" name="Email_Address" placeholder="you@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label id="serviceTypeLabel">Service Type *</label>
+                        <select id="serviceType" name="Service_Type">
+                            <option value="graphics" id="optGraphics">Graphics Design</option>
+                            <option value="web" id="optWeb">Website Design</option>
+                        </select>
+                    </div>
+
+                    <!-- Graphics Details -->
+                    <div id="graphicsDetails" class="service-details">
+                        <h4 id="graphicsTitle">Graphics Design Details</h4>
+                        <div class="form-group">
+                            <label id="g1">1. Type of graphics?</label>
+                            <select name="Graphics_Type">
+                                <option>Logo</option>
+                                <option>Branding</option>
+                                <option>Poster</option>
+                                <option>Social Media</option>
+                            </select>
+                        </div>
+                        <div class="form-group"><label id="g2">2. Color preferences</label><input type="text" name="Graphics_Colors"></div>
+                        <div class="form-group"><label id="g3">3. Style</label><input type="text" name="Graphics_Style"></div>
+                        <div class="form-group"><label id="g4">4. Target audience</label><input type="text" name="Graphics_Audience"></div>
+                        <div class="form-group"><label id="g5">5. Usage</label><input type="text" name="Graphics_Usage"></div>
+                        <div class="form-group"><label id="g6">6. References</label><input type="text" name="Graphics_References"></div>
+                        <div class="form-group"><label id="g7">7. Deadline</label><input type="text" name="Graphics_Deadline"></div>
+                        <div class="form-group"><label id="g8">8. Budget</label><input type="text" name="Graphics_Budget"></div>
+                    </div>
+
+                    <!-- Website Details -->
+                    <div id="webDetails" class="service-details">
+                        <h4 id="webTitle">Website Design Details</h4>
+                        <div class="form-group">
+                            <label id="w1">1. Type of website?</label>
+                            <select name="Web_Type">
+                                <option>Business</option>
+                                <option>E-commerce</option>
+                                <option>Portfolio</option>
+                                <option>Hotel</option>
+                            </select>
+                        </div>
+                        <div class="form-group"><label id="w2">2. Number of pages</label><input type="number" name="Web_Pages"></div>
+                        <div class="form-group"><label id="w3">3. Color scheme</label><input type="text" name="Web_Colors"></div>
+                        <div class="form-group"><label id="w4">4. Features needed</label><input type="text" name="Web_Features"></div>
+                        <div class="form-group">
+                            <label id="w5">5. Mobile responsive?</label>
+                            <select name="Web_Responsive">
+                                <option>Yes</option>
+                                <option>No</option>
+                            </select>
+                        </div>
+                        <div class="form-group"><label id="w6">6. References</label><input type="text" name="Web_References"></div>
+                        <div class="form-group"><label id="w7">7. Deadline</label><input type="text" name="Web_Deadline"></div>
+                        <div class="form-group"><label id="w8">8. Budget</label><input type="text" name="Web_Budget"></div>
+                    </div>
+                    <button type="submit" class="submit-btn" id="submitBooking">Submit Request</button>
+                </form>
+            </div>
+
+            <!-- AI CHATBOT PAGE -->
+            <div id="chatbot" class="page">
+                <div class="chatbot-page">
+                    <h2 style="color:#8b0000; margin-bottom:1rem;" id="chatbotTitle">🤖 AI Assistant</h2>
+                    <div class="chatbot-container">
+                        <div class="chatbot-header">💬 YEMA Smart Assistant</div>
+                        <div class="chatbot-messages" id="chatbotMessages">
+                            <div class="message bot-message">👋 Hello! I'm YEMA AI Assistant. Ask me anything about this website, services, booking, pricing, or how to use features. I can speak Amharic, English, French, and Arabic!</div>
+                        </div>
+                        <div class="chatbot-input-area">
+                            <input type="text" id="chatbotInput" placeholder="Type your question...">
+                            <button id="chatbotSendBtn">Send</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast & Back to Top & Loader & Lightbox -->
+    <div id="toast" class="toast"></div>
+    <button id="backToTop" class="back-to-top">↑ Top</button>
+    <div id="loader" class="loader"></div>
+    <div id="lightbox" class="lightbox"><span class="close-lightbox">&times;</span><img id="lightboxImg" src=""></div>
+
+    <script>
+        // ==================== MULTI-LINGUAL FAQ / CHATBOT ====================
+        const faqData = {
+            am: {
+                "how to book": "ወደ 'Booking' ገጽ ሂድ፣ ቅጹን ሙላ፣ ከዚያ 'Submit' በል።",
+                "booking": "የቡኪንግ ገጽ ላይ ስምህን፣ ስልክህን፣ ኢሜልህን እና የአገልግሎት አይነት ሙላ።",
+                "price": "ዋጋ በፕሮጀክቱ ላይ ይወሰናል። እባክህ በኢሜል ወይም በቡኪንግ ቅጽ አግኘኝ።",
+                "contact": "በኢሜል yema@example.com ወይም በስልክ +251-XXX-XXX-XXX ልታገኘኝ ትችላለህ።",
+                "services": "ግራፊክስ ዲዛይን (ሎጎ፣ ብራንዲንግ፣ ፖስተር) እና ዌብሳይት ዲዛይን (ንግድ፣ ኢ-ኮሜርስ፣ ፖርትፎሊዮ) እሰራለሁ።",
+                "payment": "ክፍያ በባንክ ሽግግር፣ በቴሌብር ወይም በጥሬ ገንዘብ መክፈል ይቻላል።",
+                "dark mode": "ወደ Settings (⚙️) ሂድ እና Theme ላይ Dark Mode ምረጥ።",
+                "language": "ቋንቋ ለመቀየር የቀኝ በኩል ያለውን '▼ Lang' አዝራር ተጠቀም።",
+                "certificates": "የምስክር ወረቀቶቼን ለማየት ወደ Certificates ገጽ ሂድ።",
+                "help": "ስለ ቡኪንግ፣ አገልግሎቶች፣ ዋጋ፣ ግራፊክስ፣ ዌብሳይት መጠየቅ ትችላለህ።",
+                "website design": "ዌብሳይት ዲዛይን ለንግድ፣ ለሆቴል፣ ለፖርትፎሊዮ እሰራለሁ። እንደ ፍላጎትህ ሞባይል ተስማሚ እና ዘመናዊ ነው።",
+                "graphics design": "ሎጎ፣ ብራንዲንግ፣ የማህበራዊ ሚዲያ ፖስት፣ ፖስተር እና ሌሎችም ግራፊክስ ስራዎች እሰራለሁ።"
+            },
+            en: {
+                "how to book": "Go to Booking page, fill out the form, and click Submit.",
+                "booking": "On the Booking page, fill your name, phone, email, and service type.",
+                "price": "Prices vary based on the project. Please contact me via email or booking form.",
+                "contact": "You can reach me via email at yema@example.com or phone +251-XXX-XXX-XXX",
+                "services": "I offer Graphic Design (logos, branding, posters) and Website Design (business, e-commerce, portfolio).",
+                "payment": "Payment methods include bank transfer, Telebirr, or cash.",
+                "dark mode": "Go to Settings (⚙️) and select Dark Mode under Theme.",
+                "language": "Use the '▼ Lang' button on the right to change language.",
+                "certificates": "Go to Certificates page to see my certifications.",
+                "help": "You can ask about booking, services, pricing, graphics, website design, and more.",
+                "website design": "I create modern, mobile-responsive websites for businesses, hotels, and portfolios.",
+                "graphics design": "I design logos, branding, social media posts, posters, and other graphics."
+            },
+            fr: {
+                "how to book": "Allez à la page Booking, remplissez le formulaire, puis cliquez sur Soumettre.",
+                "booking": "Sur la page Booking, remplissez votre nom, téléphone, email et type de service.",
+                "price": "Les prix varient selon le projet. Contactez-moi par email ou formulaire.",
+                "contact": "Contactez-moi par email yema@example.com ou téléphone +251-XXX-XXX-XXX",
+                "services": "Je propose du design graphique (logos, branding, affiches) et du design web.",
+                "payment": "Paiement par virement bancaire, Telebirr ou espèces.",
+                "dark mode": "Allez dans Paramètres (⚙️) et sélectionnez Mode Sombre.",
+                "language": "Utilisez le bouton '▼ Lang' à droite pour changer la langue.",
+                "certificates": "Allez à la page Certificats pour voir mes certifications.",
+                "help": "Vous pouvez poser des questions sur les services, prix, design web, etc.",
+                "website design": "Je crée des sites web modernes et adaptés aux mobiles.",
+                "graphics design": "Je crée des logos, branding, publications sur les routines sociales, affiches."
+            },
+            ar: {
+                "how to book": "انتقل إلى صفحة الحجز، املأ النموذج، ثم انقر على إرسال.",
+                "booking": "في صفحة الحجز، املأ اسمك وهاتفك وبريدك الإلكتروني ونوع الخدمة.",
+                "price": "تختلف الأسعار حسب المشروع. يرجى الاتصال بي عبر البريد الإلكتروني أو نموذج الحجز.",
+                "contact": "يمكنك الاتصال بي عبر البريد الإلكتروني yema@example.com أو الهاتف +251-XXX-XXX-XXX",
+                "services": "أقدم تصميم الجرافيك (شعارات، علامات تجارية، ملصقات) وتصميم المواقع.",
+                "payment": "طرق الدفع تشمل التحويل البنكي، تيليبير، أو نقدًا.",
+                "dark mode": "اذهب إلى الإعدادات (⚙️) واختر الوضع المظلم.",
+                "language": "استخدم زر '▼ Lang' على اليمين لتغيير اللغة.",
+                "certificates": "اذهب إلى صفحة الشهادات لرؤية شهاداتي.",
+                "help": "يمكنك السؤال عن الحجز، الخدمات، الأسعار، تصميم المواقع، وغيرها.",
+                "website design": "أقوم بإنشاء مواقع حديثة ومتوافقة مع الجوال.",
+                "graphics design": "أقوم بتصميم الشعارات، الهوية التجارية، منشورات وسائل التواصل الاجتماعي، الملصقات."
+            }
+        };
+
+        // ==================== TRANSLATIONS FOR UI ====================
+        const translations = {
+            am: {
+                home: "መነሻ", about: "ስለ እኔ", gallery: "ስራዎች", certificates: "የምስክር ወረቀቶች", contact: "እውቂያ", booking: "ቅጥር", chatbot: "ኤአይ አሲስታንት",
+                homeText: "ፈጠራ ግራፊክ ዲዛይነር | ሀሳቦችን ወደ እውነታ መለወጥ",
+                aboutTitle: "ስለ እኔ",
+                aboutLine1: "Yema ሀሳቦችን ወደ እውነታ የሚቀይር የግራፊክ ዲዛይነር ነው።",
+                aboutLine2: "በሳይለር ዩኒቨርሲቲ፣ ሃብ ስፖርት አካዳሚ፣ካንቫ እና አማራ ዲጂታል የምስክር ወረቀቶችን አግኝቻለሁ።",
+                aboutLine3: "ኢትዮጵያ ውስጥ በደሴ ከተማ እኖራለሁ።",
+                aboutLine4: "ከምርት ማንነት እስከ ውብ ዲዛይኖች።",
+                galleryTitle: "ስራዎች", graphicsTab: "ግራፊክስ", websitesTab: "ዌብሳይቶች",
+                certTitle: "የምስክር ወረቀቶች", contactTitle: "እውቂያ", bookingTitle: "አገልግሎት ጠይቅ", chatbotTitle: "🤖 ኤአይ አሲስታንት",
+                testimonialsTitle: "ደንበኞች ይላሉ",
+                bkNameLabel: "ሙሉ ስም *", bkPhoneLabel: "ስልክ *", bkEmailLabel: "ኢሜል *", serviceTypeLabel: "የአገልግሎት አይነት *",
+                optGraphics: "ግራፊክስ", optWeb: "ዌብሳይት",
+                graphicsTitle: "የግራፊክስ ዝርዝሮች", webTitle: "የዌብሳይት ዝርዝሮች",
+                g1: "1. አይነት?", g2: "2. ቀለም", g3: "3. ስታይል", g4: "4. ዒላማ", g5: "5. አጠቃቀም", g6: "6. ማጣቀሻ", g7: "7. ጊዜ", g8: "8. በጀት",
+                w1: "1. አይነት?", w2: "2. ገጾች", w3: "3. ቀለም", w4: "4. ባህሪያት", w5: "5. ሞባይል?", w6: "6. ማጣቀሻ", w7: "7. ጊዜ", w8: "8. በጀት"
+            },
+            en: {
+                home: "Home", about: "About", gallery: "Gallery", certificates: "Certificates", contact: "Contact", booking: "Booking", chatbot: "AI Assistant",
+                homeText: "Creative Graphic Designer | Bringing Ideas to Life",
+                aboutTitle: "About Me",
+                aboutLine1: "Yema is a passionate Graphic Designer.",
+                aboutLine2: "Certified by Sayler University, Hub Sport Academy, Canva, and Amhara Digital.",
+                aboutLine3: "Based in Dessie, Ethiopia.",
+                aboutLine4: "From brand identity to beautiful graphics.",
+                galleryTitle: "Gallery", graphicsTab: "Graphics", websitesTab: "Websites",
+                certTitle: "My Certificates", contactTitle: "Contact Me", bookingTitle: "Request a Service", chatbotTitle: "🤖 AI Assistant",
+                testimonialsTitle: "What Clients Say",
+                bkNameLabel: "Full Name *", bkPhoneLabel: "Phone *", bkEmailLabel: "Email *", serviceTypeLabel: "Service Type *",
+                optGraphics: "Graphics", optWeb: "Website",
+                graphicsTitle: "Graphics Details", webTitle: "Website Details",
+                g1: "1. Type?", g2: "2. Colors", g3: "3. Style", g4: "4. Audience", g5: "5. Usage", g6: "6. References", g7: "7. Deadline", g8: "8. Budget",
+                w1: "1. Type?", w2: "2. Pages", w3: "3. Colors", w4: "4. Features", w5: "5. Mobile?", w6: "6. References", w7: "7. Deadline", w8: "8. Budget"
+            },
+            fr: {
+                home: "Accueil", about: "À propos", gallery: "Galerie", certificates: "Certificats", contact: "Contact", booking: "Réservation", chatbot: "Assistant AI",
+                homeText: "Designer Graphique", aboutTitle: "À propos", aboutLine1: "Yema est un designer passionné.", aboutLine2: "Certifié par Sayler, Hub Sport, Canva.", aboutLine3: "Basé à Dessie, Éthiopie.", aboutLine4: "De l'identité aux graphismes.", galleryTitle: "Galerie", graphicsTab: "Graphiques", websitesTab: "Sites", certTitle: "Certificats", contactTitle: "Contact", bookingTitle: "Service", chatbotTitle: "🤖 Assistant IA",
+                testimonialsTitle: "Témoignages",
+                bkNameLabel: "Nom *", bkPhoneLabel: "Téléphone *", bkEmailLabel: "Email *", serviceTypeLabel: "Type *", optGraphics: "Graphique", optWeb: "Site web",
+                graphicsTitle: "Détails", webTitle: "Détails site", g1: "1. Type?", g2: "2. Couleurs", g3: "3. Style", g4: "4. Public", g5: "5. Utilisation", g6: "6. Références", g7: "7. Délai", g8: "8. Budget",
+                w1: "1. Type?", w2: "2. Pages", w3: "3. Couleurs", w4: "4. Fonctions", w5: "5. Mobile?", w6: "6. Références", w7: "7. Délai", w8: "8. Budget"
+            },
+            ar: {
+                home: "الرئيسية", about: "عني", gallery: "معرض", certificates: "الشهادات", contact: "اتصل", booking: "حجز", chatbot: "مساعد الذكاء الاصطناعي",
+                homeText: "مصمم جرافيك", aboutTitle: "عني", aboutLine1: "ييما مصمم شغوف.", aboutLine2: "حاصل على شهادات من سايلر، هاب سبورت، كانفا.", aboutLine3: "مقيم في ديسي، إثيوبيا.", aboutLine4: "من الهوية إلى التصاميم.", galleryTitle: "معرض", graphicsTab: "جرافيك", websitesTab: "مواقع", certTitle: "شهاداتي", contactTitle: "اتصل بي", bookingTitle: "طلب خدمة", chatbotTitle: "🤖 مساعد الذكاء الاصطناعي",
+                testimonialsTitle: "آراء العملاء",
+                bkNameLabel: "الاسم *", bkPhoneLabel: "الهاتف *", bkEmailLabel: "البريد *", serviceTypeLabel: "نوع الخدمة *", optGraphics: "جرافيك", optWeb: "موقع",
+                graphicsTitle: "تفاصيل الجرافيك", webTitle: "تفاصيل الموقع", g1: "1. النوع؟", g2: "2. الألوان", g3: "3. النمط", g4: "4. الجمهور", g5: "5. الاستخدام", g6: "6. مراجع", g7: "7. الموعد", g8: "8. الميزانية",
+                w1: "1. النوع؟", w2: "2. الصفحات", w3: "3. الألوان", w4: "4. مميزات", w5: "5. جوال؟", w6: "6. مراجع", w7: "7. الموعد", w8: "8. الميزانية"
+            }
+        };
+
+        let currentLang = "en";
+        let currentPage = "home";
+        let loggedInUser = null;
+        let currentUserName = "";
+        let users = JSON.parse(localStorage.getItem("users")) || [];
+        let darkMode = localStorage.getItem("darkMode") === "true";
+        let userAvatar = localStorage.getItem("userAvatar") || "https://via.placeholder.com/32?text=U";
+        let notifications = localStorage.getItem("notifications") !== "false";
+        let defaultView = localStorage.getItem("defaultView") || "home";
+        let fontSize = localStorage.getItem("fontSize") || "medium";
+        let pendingVerification = { email: null, name: null, password: null, code: null };
+
+        // ==================== CHATBOT FUNCTION ====================
+        function getBotResponse(question, lang) {
+            let q = question.toLowerCase().trim();
+            let data = faqData[lang] || faqData["en"];
+            
+            for(let key in data) {
+                if(q.includes(key)) {
+                    return data[key];
+                }
+            }
+            
+            const defaultResponses = {
+                am: "እኔ እርግጠኛ አይደለሁም። እባክህ ስለ ቡኪንግ፣ አገልግሎቶች፣ ዋጋ፣ ዳርክ ሞድ፣ ቋንቋ ወይም ሰርቲፊኬቶች ጠይቅ።",
+                en: "I'm not sure about that. Please ask about booking, services, price, dark mode, language, or certificates.",
+                fr: "Je ne suis pas sûr. Veuillez demander des informations sur la réservation, les services, les prix, le mode sombre, la langue ou les certificats.",
+                ar: "لست متأكدًا من ذلك. يرجى السؤال عن الحجز أو الخدمات أو الأسعار أو الوضع المظلم أو اللغة أو الشهادات."
+            };
+            return defaultResponses[lang] || defaultResponses["en"];
+        }
+
+        function sendChatbotMessage() {
+            let input = document.getElementById("chatbotInput");
+            let msg = input.value.trim();
+            if(!msg) return;
+            
+            let messagesDiv = document.getElementById("chatbotMessages");
+            messagesDiv.innerHTML += `<div class="message user-message">${escapeHtml(msg)}</div>`;
+            let response = getBotResponse(msg, currentLang);
+            messagesDiv.innerHTML += `<div class="message bot-message">🤖 ${escapeHtml(response)}</div>`;
+            
+            input.value = "";
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/[&<>]/g, function(m) {
+                if(m === '&') return '&amp;';
+                if(m === '<') return '&lt;';
+                if(m === '>') return '&gt;';
+                return m;
+            });
+        }
+
+        // ==================== UI FUNCTIONS ====================
+        function applyDarkMode() {
+            if(darkMode) document.body.classList.add("dark-mode");
+            else document.body.classList.remove("dark-mode");
+            document.getElementById("settingsTheme").value = darkMode ? "dark" : "light";
+        }
+
+        function applyFontSize() {
+            let sizes = { small: "12px", medium: "16px", large: "20px" };
+            document.body.style.fontSize = sizes[fontSize];
+            document.getElementById("fontSize").value = fontSize;
+        }
+
+        function updateAvatar() {
+            let preview = document.getElementById("avatarPreview");
+            if(preview) preview.src = userAvatar;
+            let userAvatarImg = document.getElementById("userAvatar");
+            if(userAvatarImg) userAvatarImg.src = userAvatar;
+        }
+
+        function showToast(msg) {
+            if(!notifications) return;
+            let toast = document.getElementById("toast");
+            toast.innerText = msg;
+            toast.style.display = "block";
+            setTimeout(() => { toast.style.display = "none"; }, 3000);
+        }
+
+        function updateUIAfterLogin() {
+            if(loggedInUser) {
+                document.getElementById("userInfo").style.display = "flex";
+                document.getElementById("userName").innerText = currentUserName;
+                updateAvatar();
+            } else {
+                document.getElementById("userInfo").style.display = "none";
+            }
+        }
+
+        function updatePageLanguage() {
+            const t = translations[currentLang];
+            document.querySelectorAll(".nav-btn").forEach(btn => {
+                let page = btn.getAttribute("data-page");
+                if(t[page]) btn.innerText = t[page];
+            });
+            document.getElementById("homeText").innerText = t.homeText;
+            document.getElementById("aboutTitle").innerText = t.aboutTitle;
+            document.getElementById("aboutLine1").innerText = t.aboutLine1;
+            document.getElementById("aboutLine2").innerText = t.aboutLine2;
+            document.getElementById("aboutLine3").innerText = t.aboutLine3;
+            document.getElementById("aboutLine4").innerText = t.aboutLine4;
+            document.getElementById("galleryTitle").innerText = t.galleryTitle;
+            document.getElementById("graphicsTab").innerHTML = "🎨 " + t.graphicsTab;
+            document.getElementById("websitesTab").innerHTML = "🌐 " + t.websitesTab;
+            document.getElementById("certTitle").innerText = t.certTitle;
+            document.getElementById("contactTitle").innerText = t.contactTitle;
+            document.getElementById("bookingTitle").innerText = t.bookingTitle;
+            document.getElementById("chatbotTitle").innerText = t.chatbotTitle;
+            document.getElementById("testimonialsTitle").innerText = t.testimonialsTitle;
+            document.getElementById("bkNameLabel").innerText = t.bkNameLabel;
+            document.getElementById("bkPhoneLabel").innerText = t.bkPhoneLabel;
+            document.getElementById("bkEmailLabel").innerText = t.bkEmailLabel;
+            document.getElementById("serviceTypeLabel").innerText = t.serviceTypeLabel;
+            document.getElementById("optGraphics").innerText = t.optGraphics;
+            document.getElementById("optWeb").innerText = t.optWeb;
+            document.getElementById("graphicsTitle").innerHTML = t.graphicsTitle;
+            document.getElementById("webTitle").innerHTML = t.webTitle;
+            for(let i=1;i<=8;i++) {
+                let g = document.getElementById("g"+i);
+                let w = document.getElementById("w"+i);
+                if(g) g.innerText = t["g"+i];
+                if(w) w.innerText = t["w"+i];
+            }
+        }
+
+        function switchPage(pageId) {
+            currentPage = pageId;
+            document.querySelectorAll(".page").forEach(p => p.classList.remove("active-page"));
+            document.getElementById(pageId).classList.add("active-page");
+            document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.remove("active"));
+            let activeBtn = document.querySelector(`.nav-btn[data-page="${pageId}"]`);
+            if(activeBtn) activeBtn.classList.add("active");
+            window.scrollTo(0,0);
+        }
+
+        function sendVerificationCode(email, name, password) {
+            let code = Math.floor(100000 + Math.random() * 900000).toString();
+            pendingVerification = { email, name, password, code };
+            showToast(`Verification code sent to ${email} (Demo: ${code})`);
+            document.getElementById("verifyCode").style.display = "block";
+            document.getElementById("verifyCode").placeholder = "Enter 6-digit code";
+            document.getElementById("doSignupBtn").innerText = "Verify & Sign Up";
+        }
+
+        function validateEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
+
+        function validatePassword(pw) {
+            return pw.length >= 8 && /[A-Z]/.test(pw) && /[a-z]/.test(pw) && /[0-9]/.test(pw);
+        }
+
+        function showMainApp() {
+            document.getElementById("authScreen").style.display = "none";
+            document.getElementById("mainApp").style.display = "flex";
+            updateUIAfterLogin();
+            if(defaultView && defaultView !== "home") switchPage(defaultView);
+        }
+
+        // ==================== AUTH ====================
+        document.getElementById("doLoginBtn").onclick = () => {
+            let email = document.getElementById("loginEmail").value;
+            let pass = document.getElementById("loginPassword").value;
+            let user = users.find(u => u.email === email && u.password === pass);
+            if(user) {
+                loggedInUser = email;
+                currentUserName = user.name;
+                userAvatar = user.avatar || "https://via.placeholder.com/32?text=U";
+                localStorage.setItem("userAvatar", userAvatar);
+                showMainApp();
+                showToast("Welcome back " + currentUserName);
+            } else {
+                document.getElementById("loginErrorMsg").innerText = "Invalid email or password";
+            }
+        };
+
+        let signupStep = 1;
+        document.getElementById("doSignupBtn").onclick = () => {
+            if(signupStep === 1) {
+                let name = document.getElementById("signupName").value;
+                let email = document.getElementById("signupEmail").value;
+                let pass = document.getElementById("signupPassword").value;
+                if(!name || !email) {
+                    document.getElementById("signupErrorMsg").innerText = "Name and email required";
+                    return;
+                }
+                if(!validateEmail(email)) {
+                    document.getElementById("signupErrorMsg").innerText = "Invalid email format";
+                    return;
+                }
+                if(!validatePassword(pass)) {
+                    document.getElementById("signupErrorMsg").innerText = "Password must be 8+ chars with uppercase, lowercase & number";
+                    return;
+                }
+                if(users.find(u => u.email === email)) {
+                    document.getElementById("signupErrorMsg").innerText = "Email already exists";
+                    return;
+                }
+                sendVerificationCode(email, name, pass);
+                signupStep = 2;
+            } else {
+                let enteredCode = document.getElementById("verifyCode").value;
+                if(enteredCode === pendingVerification.code) {
+                    users.push({ name: pendingVerification.name, email: pendingVerification.email, password: pendingVerification.password, avatar: "https://via.placeholder.com/32?text=U" });
+                    localStorage.setItem("users", JSON.stringify(users));
+                    alert("Account created! Please login.");
+                    signupStep = 1;
+                    document.getElementById("signupBox").style.display = "none";
+                    document.getElementById("loginBox").style.display = "block";
+                    document.getElementById("verifyCode").style.display = "none";
+                    document.getElementById("verifyCode").value = "";
+                    document.getElementById("doSignupBtn").innerText = "Sign Up";
+                } else {
+                    document.getElementById("signupErrorMsg").innerText = "Invalid verification code";
+                }
+            }
+        };
+
+        document.getElementById("showSignupBtn").onclick = () => {
+            document.getElementById("loginBox").style.display = "none";
+            document.getElementById("signupBox").style.display = "block";
+            signupStep = 1;
+            document.getElementById("doSignupBtn").innerText = "Sign Up";
+            document.getElementById("verifyCode").style.display = "none";
+        };
+        document.getElementById("showLoginBtn").onclick = () => {
+            document.getElementById("signupBox").style.display = "none";
+            document.getElementById("loginBox").style.display = "block";
+        };
+
+        // ==================== SETTINGS ====================
+        let settingsOverlay = document.getElementById("settingsOverlay");
+        document.getElementById("settingsToggleBtn").onclick = () => settingsOverlay.style.display = "flex";
+        document.getElementById("closeSettingsBtn").onclick = () => settingsOverlay.style.display = "none";
+        settingsOverlay.onclick = (e) => { if(e.target === settingsOverlay) settingsOverlay.style.display = "none"; };
+
+        document.getElementById("settingsLang").onchange = (e) => {
+            currentLang = e.target.value;
+            updatePageLanguage();
+            localStorage.setItem("prefLang", currentLang);
+        };
+        document.getElementById("settingsTheme").onchange = (e) => {
+            darkMode = e.target.value === "dark";
+            localStorage.setItem("darkMode", darkMode);
+            applyDarkMode();
+        };
+        document.getElementById("defaultView").onchange = (e) => {
+            defaultView = e.target.value;
+            localStorage.setItem("defaultView", defaultView);
+        };
+        document.getElementById("fontSize").onchange = (e) => {
+            fontSize = e.target.value;
+            localStorage.setItem("fontSize", fontSize);
+            applyFontSize();
+        };
+
+        let notifyToggle = document.getElementById("notifyToggle");
+        notifyToggle.classList.toggle("on", notifications);
+        notifyToggle.onclick = () => {
+            notifications = !notifications;
+            notifyToggle.classList.toggle("on", notifications);
+            localStorage.setItem("notifications", notifications);
+            showToast(notifications ? "Notifications ON" : "Notifications OFF");
+        };
+
+        let fileInput = document.getElementById("avatarFileInput");
+        document.getElementById("uploadFromGallery").onclick = () => { fileInput.accept = "image/*"; fileInput.click(); };
+        document.getElementById("uploadFromCamera").onclick = () => { fileInput.accept = "image/*"; fileInput.capture = "environment"; fileInput.click(); };
+        fileInput.onchange = (e) => {
+            let file = e.target.files[0];
+            if(file) {
+                let reader = new FileReader();
+                reader.onload = (ev) => {
+                    userAvatar = ev.target.result;
+                    localStorage.setItem("userAvatar", userAvatar);
+                    if(loggedInUser) {
+                        let user = users.find(u => u.email === loggedInUser);
+                        if(user) user.avatar = userAvatar;
+                        localStorage.setItem("users", JSON.stringify(users));
+                    }
+                    updateAvatar();
+                    showToast("Avatar updated!");
+                };
+                reader.readAsDataURL(file);
+            }
+        };
+
+        // Load saved preferences
+        let savedLang = localStorage.getItem("prefLang");
+        if(savedLang && translations[savedLang]) currentLang = savedLang;
+        darkMode = localStorage.getItem("darkMode") === "true";
+        notifications = localStorage.getItem("notifications") !== "false";
+        userAvatar = localStorage.getItem("userAvatar") || "https://via.placeholder.com/32?text=U";
+        defaultView = localStorage.getItem("defaultView") || "home";
+        fontSize = localStorage.getItem("fontSize") || "medium";
+        applyDarkMode();
+        applyFontSize();
+        document.getElementById("settingsLang").value = currentLang;
+        document.getElementById("settingsTheme").value = darkMode ? "dark" : "light";
+        document.getElementById("defaultView").value = defaultView;
+        document.getElementById("fontSize").value = fontSize;
+
+        // ==================== GALLERY ====================
+        const graphicsImages = [
+            "https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?w=300&h=200&fit=crop",
+            "https://images.unsplash.com/photo-1626785774573-4b799315345d?w=300&h=200&fit=crop",
+            "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=300&h=200&fit=crop",
+            "https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?w=300&h=200&fit=crop",
+            "https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?w=300&h=200&fit=crop",
+            "https://images.unsplash.com/photo-1626785774573-4b799315345d?w=300&h=200&fit=crop",
+            "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=300&h=200&fit=crop",
+            "https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?w=300&h=200&fit=crop"
+        ];
+        const websitesImages = [
+            "https://images.unsplash.com/photo-1467232004584-a241de8bcf5e?w=300&h=200&fit=crop",
+            "https://images.unsplash.com/photo-1547658719-da2b51169166?w=300&h=200&fit=crop",
+            "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=300&h=200&fit=crop",
+            "https://images.unsplash.com/photo-1517292987719-0369a794ec0f?w=300&h=200&fit=crop",
+            "https://images.unsplash.com/photo-1467232004584-a241de8bcf5e?w=300&h=200&fit=crop",
+            "https://images.unsplash.com/photo-1547658719-da2b51169166?w=300&h=200&fit=crop",
+            "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=300&h=200&fit=crop",
+            "https://images.unsplash.com/photo-1517292987719-0369a794ec0f?w=300&h=200&fit=crop"
+        ];
+
+        function loadGallery() {
+            let graphicsHtml = graphicsImages.map(src => `<img src="${src}" alt="graphics" onclick="openLightbox('${src}')">`).join("");
+            let websitesHtml = websitesImages.map(src => `<img src="${src}" alt="website" onclick="openLightbox('${src}')">`).join("");
+            document.getElementById("graphicsGrid").innerHTML = graphicsHtml;
+            document.getElementById("websitesGrid").innerHTML = websitesHtml;
+        }
+
+        const certificatesData = [
+            { name: "Sayler University", desc: "Sayler University - USA, top design institution. Offers world-class graphic design programs.", img: "https://placehold.co/300x160/8b0000/white?text=Sayler+University" },
+            { name: "Canva Certification", desc: "Canva - world's leading graphic design platform. Certified in advanced design techniques.", img: "https://placehold.co/300x160/8b0000/white?text=Canva" },
+            { name: "Amhara Digital", desc: "Amhara Digital - Ethiopia's premier digital skills center. Certified in graphic design.", img: "https://placehold.co/300x160/8b0000/white?text=Amhara+Digital" },
+            { name: "Alliance Certificate", desc: "Alliance - international graphic design certification. Recognized globally for design excellence.", img: "https://placehold.co/300x160/8b0000/white?text=Alliance" }
+        ];
+        function loadCertificates() {
+            document.getElementById("certificates-list").innerHTML = certificatesData.map(c => `<div class="card"><img src="${c.img}" alt="cert"><h3>${c.name}</h3><p>${c.desc}</p></div>`).join("");
+        }
+
+        function toggleServiceDetails() {
+            let type = document.getElementById("serviceType").value;
+            document.getElementById("graphicsDetails").classList.toggle("active-service", type === "graphics");
+            document.getElementById("webDetails").classList.toggle("active-service", type === "web");
+        }
+
+        // ==================== EVENT LISTENERS ====================
+        document.getElementById("yemaBookingForm").addEventListener("submit", function(e) {
+            let name = document.getElementById("bkName").value;
+            let phone = document.getElementById("bkPhone").value;
+            let email = document.getElementById("bkEmail").value;
+
+            if(!name || !phone || !email) {
+                e.preventDefault();
+                showToast("Please fill all required fields");
+                return;
+            }
+            showToast("Sending request... Please wait.");
+        });
+
+        document.querySelectorAll(".nav-btn").forEach(btn => {
+            btn.addEventListener("click", (e) => switchPage(btn.getAttribute("data-page")));
+        });
+        document.querySelectorAll(".lang-content button").forEach(btn => {
+            btn.addEventListener("click", () => {
+                currentLang = btn.getAttribute("data-lang");
+                updatePageLanguage();
+                localStorage.setItem("prefLang", currentLang);
+                document.getElementById("settingsLang").value = currentLang;
+            });
+        });
+        document.getElementById("serviceType").addEventListener("change", toggleServiceDetails);
+        document.getElementById("chatbotSendBtn").addEventListener("click", sendChatbotMessage);
+        document.getElementById("chatbotInput").addEventListener("keypress", (e) => {
+            if(e.key === "Enter") sendChatbotMessage();
+        });
+
+        document.querySelectorAll(".gallery-subbtn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".gallery-subbtn").forEach(b => b.classList.remove("active-sub"));
+                btn.classList.add("active-sub");
+                let sub = btn.getAttribute("data-sub");
+                document.getElementById("graphics-gallery").classList.toggle("active-gallery", sub === "graphics");
+                document.getElementById("websites-gallery").classList.toggle("active-gallery", sub === "websites");
+            });
+        });
+
+        window.openLightbox = (src) => {
+            document.getElementById("lightboxImg").src = src;
+            document.getElementById("lightbox").style.display = "flex";
+        };
+        document.querySelector(".close-lightbox").onclick = () => {
+            document.getElementById("lightbox").style.display = "none";
+        };
+
+        window.onscroll = function() {
+            let btn = document.getElementById("backToTop");
+            if(document.documentElement.scrollTop > 300) btn.style.display = "block";
+            else btn.style.display = "none";
+        };
+        document.getElementById("backToTop").onclick = () => {
+            window.scrollTo({top:0, behavior:"smooth"});
+        };
+
+        // Initialize
+        loadGallery();
+        loadCertificates();
+        toggleServiceDetails();
+        switchPage("home");
+        updatePageLanguage();
+        updateAvatar();
+        
+        let pageViews = parseInt(localStorage.getItem("pageViews") || 0) + 1;
+        localStorage.setItem("pageViews", pageViews);
+    </script>
+</body>
+</html>
